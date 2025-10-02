@@ -42,7 +42,7 @@ enterBtn.addEventListener('click', () => {
   loginCard.classList.add('hidden'); chatWrap.classList.remove('hidden'); msgInput.focus();
 });
 
-function sendMessage(){ const text = msgInput.value.trim(); if(!text) return; if(socket && socket.connected) socket.emit('chat message', text); else appendMessage({ user: myName||'Local', text: text + ' (local)', time: new Date().toLocaleTimeString() }); msgInput.value=''; msgInput.focus(); }
+function sendMessage(){ const text = msgInput.value.trim(); if(!text) return; if(socket && socket.connected) socket.emit('chat message', text); else appendMessage({ user: myName||'Local', text: text + ' (local)', time: new Date().toLocaleTimeString() }); playNotification(); msgInput.value=''; msgInput.focus(); }
 sendBtn.addEventListener('click', sendMessage);
 msgInput.addEventListener('keydown', (e) => { if(e.key==='Enter') sendMessage(); });
 
@@ -51,3 +51,21 @@ if (!socket) showNoSocketNotice(); else {
   socket.on('chat message', (payload)=> appendMessage(payload));
   socket.on('system message', (txt)=> appendMessage({ user:'', text:txt, time:new Date().toLocaleTimeString() }, { system:true }));
 }
+
+// sonido de notificacion
+function playNotification() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.value = 880;
+    g.gain.value = 0.05;
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start();
+    setTimeout(() => { try { o.stop(); ctx.close(); } catch (e) {} }, 120);
+  } catch (e) {}
+}
+

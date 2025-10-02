@@ -54,6 +54,7 @@ function sendMessage() {
   const text = msgInput.value.trim();
   if (!text) return;
   socket.emit('chat message', text);
+  playNotification();
   msgInput.value = '';
   msgInput.focus();
 }
@@ -70,3 +71,23 @@ socket.on('chat message', (payload) => {
 socket.on('system message', (txt) => {
   appendMessage({ user: '', text: txt, time: new Date().toLocaleTimeString() }, { system: true });
 });
+
+// Reproducir sonido corto al enviar mensaje
+function playNotification() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.value = 880;
+    g.gain.value = 0.05;
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start();
+    setTimeout(() => { try { o.stop(); ctx.close(); } catch (e) {} }, 120);
+  } catch (e) {
+    // silencioso si falla
+  }
+}
+
