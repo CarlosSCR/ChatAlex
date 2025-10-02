@@ -1,3 +1,17 @@
+# Chat Alex
+
+Proyecto de chat usando Express + Socket.IO. En local ejecuta en puerto 3000.
+
+Instalación y ejecución:
+
+```powershell
+npm install
+npm start
+# o forzar puerto:
+$env:PORT=3000; npm start
+```
+
+Este repo está preparado para GitHub Pages usando la carpeta `docs/` para servir la interfaz estática.
 # AlexChat
 
 Pequeño chat usando Express + Socket.IO. Por defecto corre en el puerto 3000.

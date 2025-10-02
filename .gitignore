@@ -1,4 +1,10 @@
 node_modules/
+.env
+.DS_Store
+npm-debug.log*
+.vscode/
+dist/
+node_modules/
 npm-debug.log*
 .env
 .env.local
